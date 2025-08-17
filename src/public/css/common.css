@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    font-family: "Segoe UI","Hiragino Sans","Meiryo",sans-serif;
+    background-color: #eeeeee;
+    color: #333333;
+}
+
+.header{
+    background-color: #ffffff;
+    border-bottom: 1px solid #CDCDCD;
+}
+
+.header__inner{
+    max-width: 1512px;
+    margin: 0 auto;
+    padding:10px 20px;
+    display:flex;
+    justify-content: space-between;
+}
+
+.logo{
+    font-family: 'century', 'Times New Roman', Times, serif;
+    font-size: 40px;
+    color: #EC87EF;
+    text-decoration: none;
+}
+
+.header__button{
+    display: flex;
+    align-items: center;
+}
+
+.header__button--button{
+    margin-right: 20px;
+}
+
+.header__button button{
+    width:160px;
+    padding:10px 10px 12px 45px;
+}
+
+.header__button--setting,
+.header__button--logout{
+    position: relative;
+    background-color: #f7f7f7;
+    border:1px solid #CDCDCD;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.header__button--setting::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left: 11px;
+    background: url('/images/icon_gear.png') no-repeat;
+    background-size: cover;
+    height:24px;
+    width:24px;
+    transform: translateY(-50%);
+}
+
+.header__button--logout::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    background: url(../images/icon_logout.png) no-repeat;
+    background-size: cover;
+    height: 24px;
+    width:24px;
+    transform: translateY(-50%);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: #cdcdcd;
+    ;
+}
+
+.content {
+    margin: 0 auto;
+    max-width: 1512px;
+    padding: 70px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.form__error--message {
+    margin-top: 10px;
+    color: #F65A5A;
+    font-size: 14px;
+}
+
+/*ページネーション（仮）*/
+.w-5.h-5 {
+    width: 30px;
+    height: 30px;
+}

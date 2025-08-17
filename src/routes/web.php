@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WeightController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +14,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/weight_logs', [WeightController::class, 'index']);
+Route::get('/weight_logs/update', [WeightController::class, 'update']);
+Route::get('/weight_logs/goal_setting', [WeightController::class, 'setting']);
+
+
+Route::get('register/step1', [WeightController::class, 'step1']);
+Route::get('register/step2', [WeightController::class, 'step2']);
+Route::get('/login', [WeightController::class, 'login']);
