@@ -54,14 +54,22 @@
     font-size: 16px;
 }
 
-.update-button{
+.update-form__textarea{
+    line-height: 1.5;
+}
+
+
+
+.update-button__wrapper{
     height:50px;
     text-align: center;
     position: relative;
 }
 
 .update-button__back,
-.update-button__update{
+.update-button__update,
+.setting-button__back,
+.setting-button__update{
     width:200px;
     height:100%;
     border-radius: 12px;
@@ -69,14 +77,16 @@
     cursor: pointer;
 }
 
-.update-button__back{
+.update-button__back,
+.setting-button__back{
     background-color: #E0DFDE;
     font-size: 16px;
     margin-right: 20px;
     font-weight: bold;
 }
 
-.update-button__update{
+.update-button__update,
+.setting-button__update{
     color: #ffffff;
     background: linear-gradient(90deg, #A3A6E1, #FFABD9);
     font-size: 20px;
@@ -122,6 +132,8 @@
     margin-right: 10px;
 }
 
-.update-button{
+.setting-button{
     margin-top: 50px;
+    height:50px;
 }
+

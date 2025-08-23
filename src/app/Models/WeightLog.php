@@ -18,6 +18,8 @@ class WeightLog extends Model
         'exercise_content'
     ];
 
+
+
     public function user()
     {
         return $this->belongsTo(User::class);

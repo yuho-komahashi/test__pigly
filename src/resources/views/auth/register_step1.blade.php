@@ -22,21 +22,22 @@
                 <div class="register-form__title">
                     <label class="register-form__label" for="name">お名前</label>
                 </div>
-                <input class="register-form__input" type="text" name="name" id="name" placeholder="名前を入力">
+                <input class="register-form__input" type="text" name="name" id="name" placeholder="名前を入力" value="{{ old('name') }}">
                 <p class="form__error--message">
-                    名前を入力してください
+                    @error('name')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="register-form__group">
                 <div class="register-form__title">
                     <label class="register-form__label" for="email">メールアドレス</label>
                 </div>
-                <input class="register-form__input" type="email" name="email" id="email" placeholder="メールアドレスを入力">
+                <input class="register-form__input" type="email" name="email" id="email" placeholder="メールアドレスを入力" value="{{ old('email') }}">
                 <p class="form__error--message">
-                    メールアドレスを入力してください
-                </p>
-                <p class="form__error--message">
-                    メールアドレスは「ユーザー名@ドメイン」形式で入力してください
+                    @error('email')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="register-form__group">
@@ -45,7 +46,9 @@
                 </div>
                 <input class="register-form__input" type="password" name="password" id="password" placeholder="パスワードを入力">
                 <p class="form__error--message">
-                    パスワードを入力してください
+                    @error('password')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="button-area">

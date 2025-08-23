@@ -19,9 +19,9 @@
                 <div class="header__button--button">
                     <button class="header__button--setting" type="button" onclick="location.href='/weight_logs/goal_setting'">目標体重設定</button>
                 </div>
-                <form class="form__logout" method="post">
+                <form class="form__logout" action="/logout" method="post">
                     @csrf
-                    <button class="header__button--logout">ログアウト</button>
+                    <button class="header__button--logout" type="submit">ログアウト</button>
                 </form>
             </div>
         </div>

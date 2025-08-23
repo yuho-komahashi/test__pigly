@@ -3,46 +3,77 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\WeightLog;
 use App\Models\WeightTarget;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Requests\UpdateWeightRequest;
 
 class WeightController extends Controller
 {
     public function index()
     {
-        $weight_logs = WeightLog::where('user_id',1)->orderBy('date','desc')->paginate(8);
-        $weight_target = WeightTarget::where('user_id',1)->orderBy('created_at', 'desc')->first();
-        $latest_weight = WeightLog::where('user_id', 1)->orderBy('date', 'desc')->first();
+        if(!Auth::check()){
+            return redirect('/register_step1');
+        }
+
+        $user_id = Auth::id();
+        $weight_logs = WeightLog::where('user_id',$user_id)->orderBy('date','desc')->paginate(8);
+        $weight_target = WeightTarget::where('user_id',$user_id)->orderBy('created_at', 'desc')->first();
+        $latest_weight = WeightLog::where('user_id', $user_id)->orderBy('date', 'desc')->first();
 
         return view('weight_logs.index', compact('weight_logs','weight_target','latest_weight'));
     }
 
-    public function step1()
+    public function create()
     {
-        return view('auth.step1');
+        return view('weight_logs.create');
     }
 
-    public function step2()
+    public function store(UpdateWeightRequest $request)
     {
-        return view('auth.step2');
+        WeightLog::Create([
+            'user_id' => Auth::id(),
+            'date' => $request->date,
+            'weight' => $request -> weight,
+            'exercise_time' => $request -> exercise_time,
+            'exercise_content' => $request -> exercise_content,
+        ]);
+
+        return redirect('weight_logs');
     }
 
-    public function update()
+
+    public function show($user_id)
     {
-        return view('weight_logs.update');
+        $weight_log = WeightLog::find($user_id);
+
+        return view('weight_logs.update', compact('weight_log'));
     }
 
-    public function setting()
+    public function update(UpdateWeightRequest $request,$weightLogId)
     {
-        return view('weight_logs.setting');
+        $updateLog = $request->only([
+            'date',
+            'weight',
+            'calories',
+            'exercise_time',
+            'exercise_content',
+        ]);
+
+        $log=WeightLog::find($weightLogId);
+        $log->update($updateLog);
+
+        return redirect('weight_logs');
     }
 
-
-    public function login()
+    public function edit()
     {
-        return view('auth.login');
-    }
+        $target = WeightTarget::where('user_id', Auth::id())->first();
 
+        return view('weight_logs.goal_setting', compact('target'));
+
+    }
 
 }

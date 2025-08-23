@@ -13,7 +13,7 @@
                 <h2 class="form__sub-title">ログイン</h2>
             </div>
         </div>
-        <form class="login-form" action="" method="post">
+        <form class="login-form" action="/login" method="post">
             @csrf
             <div class="login-form__group">
                 <div class="login-form__title">
@@ -21,10 +21,9 @@
                 </div>
                 <input class="login-form__input" type="email" name="email" id="email" placeholder="メールアドレスを入力">
                 <p class="form__error--message">
-                    メールアドレスを入力してください
-                </p>
-                <p class="form__error--message">
-                    メールアドレスは「ユーザー名@ドメイン」形式で入力してください
+                    @error('email')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="login-form__group">
@@ -33,7 +32,9 @@
                 </div>
                 <input class="login-form__input" type="password" name="password" id="password" placeholder="パスワードを入力">
                 <p class="form__error--message">
-                    パスワードを入力してください
+                    @error('password')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="button-area">

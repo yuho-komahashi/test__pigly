@@ -108,6 +108,12 @@ input::placeholder {
     color: #CDCDCD;
 }
 
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
 .form__error--message{
     margin-top: 10px;
     color:#F65A5A;

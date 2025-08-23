@@ -25,13 +25,9 @@
                 <input class="register2-form__input" type="number" step="0.1" name="weight" id="weight" placeholder="現在の体重を入力">
                 <span class="register2-kg">kg</span>
                 <p class="form__error--message">
-                    現在の体重を入力してください
-                </p>
-                <p class="form__error--message">
-                    4桁までの数字で入力してください
-                </p>
-                <p class="form__error--message">
-                    小数点は1桁で入力してください
+                    @error('weight')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="register-form__group">
@@ -41,13 +37,9 @@
                 <input class="register2-form__input" type="number" step="0.1" name="target_weight" id="target_weight" placeholder="目標の体重を入力">
                 <span class="register2-kg">kg</span>
                 <p class="form__error--message">
-                    目標の体重を入力してください
-                </p>
-                <p class="form__error--message">
-                    4桁までの数字で入力してください
-                </p>
-                <p class="form__error--message">
-                    小数点は1桁で入力してください
+                    @error('target_weight')
+                    {{ $message }}
+                    @enderror
                 </p>
             </div>
             <div class="button-area">
