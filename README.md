@@ -58,6 +58,11 @@
 - ログイン：http://localhost/login
 - ログアウト：http://localhost/logout
 
+##### ログイン情報（ユーザー ID：1）
+
+- メールアドレス：hanako@sample.com
+- パスワード：password
+
 #### 未実装項目
 
 ##### 管理画面
@@ -72,4 +77,3 @@
 ##### 初期目標体重登録ページ
 
 - view ファイル作成済：未実装
-
