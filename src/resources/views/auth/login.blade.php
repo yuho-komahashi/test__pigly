@@ -19,7 +19,7 @@
                 <div class="login-form__title">
                     <label class="login-form__label" for="email">メールアドレス</label>
                 </div>
-                <input class="login-form__input" type="email" name="email" id="email" placeholder="メールアドレスを入力">
+                <input class="login-form__input" type="email" name="email" id="email" placeholder="メールアドレスを入力" value="{{ old('email') }}">
                 <p class="form__error--message">
                     @error('email')
                     {{ $message }}
@@ -30,7 +30,7 @@
                 <div class="login-form__title">
                     <label class="login-form__label" for="password">パスワード</label>
                 </div>
-                <input class="login-form__input" type="password" name="password" id="password" placeholder="パスワードを入力">
+                <input class="login-form__input" type="password" name="password" id="password" placeholder="パスワードを入力" value="{{ old('password') }}">
                 <p class="form__error--message">
                     @error('password')
                     {{ $message }}

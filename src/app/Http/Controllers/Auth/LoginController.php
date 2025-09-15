@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\LoginRequest;
 
 class LoginController extends Controller
 {
@@ -13,19 +14,21 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
         $registered = $request->only('email','password');
 
         if(Auth::attempt($registered)){
             $request->session()->regenerate();
-            return redirect()->intended('/weight_logs');
+            return redirect()->intended(route('weight_logs.index'));//直前にアクセスしようとしていたページにリダイレクト
         }
 
+        /*
         return back()->withErrors([
             'email'=>'メールアドレスを入力してください',
             'password'=>'パスワードを入力してください',
         ]);
+        */
     }
 
     public function logout(Request $request)
@@ -34,6 +37,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()->route('login');
     }
 }

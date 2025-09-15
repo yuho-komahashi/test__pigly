@@ -58,8 +58,6 @@
     line-height: 1.5;
 }
 
-
-
 .update-button__wrapper{
     height:50px;
     text-align: center;
@@ -93,12 +91,18 @@
     font-weight: bold;
 }
 
-.update-button__delete{
+.delete-form{
+    position: relative;
+}
+
+.delete-button{
     position: absolute;
     width:41px;
     height: 44px;
     right:0;
     bottom: 3px;
+    border: none;
+    background-color: #ffffff;
 }
 
 /*目標設定画面*/

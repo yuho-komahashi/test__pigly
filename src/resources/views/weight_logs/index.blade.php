@@ -42,18 +42,37 @@
             </div>
         </div>
         <div class="weight-logs">
-            <form class="weight-log__search" action="/weight_logs" method="get">
+            <form class="weight-log__search" action="{{ route('weight_logs.index') }}" method="get">
                 <div class="log-search">
                     <div class="log-search__calender">
-                        <input class="log-search__date" type="date" name="date">
+                        <input class="log-search__date" type="date" name="start_date" value="{{ request('start_date') }}"><!--dateにそれぞれ名づけ-->
                         <span class="log-search_date--text">～</span>
-                        <input class="log-search__date" type="date" name="date">
-                        <button class="button__log-search" type="submit">検索</button>
+                        <input class="log-search__date" type="date" name="end_date" value="{{ request('end_date') }}">
+                        <div class="log-search__button">
+                            <button class="button__log-search" type="submit">検索</button>
+                            @if(request('start_date') || request('end_date')) <!--条件分岐 片方だけ検索があるので||（または）にする-->
+                            <button class="button__reset" type="button" onclick="location.href='{{ route('weight_logs.index') }}'">リセット</button>
+                            @endif
+                        </div>
                     </div>
                     <div class="log-addition">
-                        <a class="button__add-data" href="#add-weight">データを追加</a>
+                        <a class="button__add-data" href="{{ route('weight_logs.index', ['show_form' => true]) }}">データ追加</a>
                     </div>
                 </div>
+                @if(request('start_date') || request('end_date'))
+                    <div class="log-search__result">
+                        <p class="log-search__summary">
+                            @if(request('start_date'))
+                            {{ \Carbon\Carbon::parse(request('start_date'))->format('Y年n月j日') }}～<!--フォーマットするのでcarbon使用-->
+                            @endif
+                            @if(request('end_date'))
+                            @if(!request('start_date')) ～ @endif <!--終了日選択した場合にも「～」表示させる-->
+                            {{ \Carbon\Carbon::parse(request('end_date'))->format('Y年n月j日') }}<!--n月j日にすると日付に0がつかない-->
+                            @endif
+                            の検索結果　{{ $weight_logs->total() }}件 <!--totalで件数取得-->
+                        </p>
+                    </div>
+                @endif
                 <div class="weight-logs__detail">
                     <table class="logs-table">
                         <tr class="logs-table__heading">
@@ -68,19 +87,20 @@
                             <td class="logs-data">{{ \Carbon\Carbon::parse($weight_log->date)->format('Y/m/d')}}</td>
                             <td class="logs-data">{{ $weight_log->weight }}kg</td>
                             <td class="logs-data">{{ $weight_log->calories }}kcal</td>
-                            <td class="logs-data">{{ $weight_log->exercise_time }}</td>
+                            <td class="logs-data">{{ \Carbon\Carbon::parse($weight_log->exercise_time)->format('H:i') }}</td><!--フォーマットするのでcarbon使用-->
                             <td class="logs-data">
-                                <a class="pencil" href="/weight_logs/{{$weight_log->id}}/">
+                                <a class="pencil" href="{{ route('weight_logs.show', $weight_log->id) }}">
                                     <img src="{{asset('/images/icon_pen.png')}}" alt="編集">
                                 </a>
                             </td>
                         </tr>
                         @endforeach
                     </table>
-                    
                 </div>
             </form>
-            <x-weight_log_modal id="add-weight"/>
+            @if(request('show_form') || $errors->any())
+            <x-weight_log_modal />
+            @endif
         </div>
         <div class="paginate">
             {{$weight_logs->appends(request()->query())->links()}}

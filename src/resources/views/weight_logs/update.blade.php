@@ -13,7 +13,7 @@
             <div class="update-form__header">
                 <h2 class="update-form__header--title">Weight Log</h2>
             </div>
-            <form class="update-form" action="{{ url('/weight_logs/' . $weight_log->id . '/update') }}" method="post">
+            <form class="update-form" action="{{ route('weight_logs.update',$weight_log->id) }}" method="post">
                 @method('PATCH')
                 @csrf
                 <div class="update-form__group">
@@ -75,11 +75,15 @@
                     </p>
                 </div>
                 <div class="update-button__wrapper">
-                    <button class="update-button__back" type="button" onclick="location.href='/weight_logs'">戻る</button>
+                    <button class="update-button__back" type="button" onclick="location.href='{{ route('weight_logs.index') }}'">戻る</button>
                     <button class="update-button__update" type="submit">更新</button>
-                    <a class="update-button__delete" href="">
+                </form>
+                <form class="delete-form" action="{{ route('weight_logs.destroy', $weight_log->id) }}" method="post">
+                    @method('DELETE')
+                    @csrf
+                    <button class="delete-button" type="submit">
                         <img src="{{asset('/images/icon_trash_can.png')}}" alt="削除">
-                    </a>
+                    </button>
                 </div>
             </form>
         </div>

@@ -22,7 +22,7 @@
                 <div class="register-form__title">
                     <label class="register-form__label" for="weight">現在の体重</label>
                 </div>
-                <input class="register2-form__input" type="number" step="0.1" name="weight" id="weight" placeholder="現在の体重を入力">
+                <input class="register2-form__input" type="number" step="0.1" name="weight" id="weight" placeholder="現在の体重を入力" value="{{ old('weight') }}">
                 <span class="register2-kg">kg</span>
                 <p class="form__error--message">
                     @error('weight')
@@ -34,7 +34,7 @@
                 <div class="register-form__title">
                     <label class="register-form__label" for="target_weight">目標の体重</label>
                 </div>
-                <input class="register2-form__input" type="number" step="0.1" name="target_weight" id="target_weight" placeholder="目標の体重を入力">
+                <input class="register2-form__input" type="number" step="0.1" name="target_weight" id="target_weight" placeholder="目標の体重を入力" value="{{ old('target_weight') }}">
                 <span class="register2-kg">kg</span>
                 <p class="form__error--message">
                     @error('target_weight')

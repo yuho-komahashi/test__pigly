@@ -29,7 +29,7 @@ class RegisterController extends Controller
             'register.password'=> Hash::make($request->password),
         ]);
 
-        return redirect('/register/step2');
+        return redirect()->route('register.step2');
     }
 
     public function showStep2()
@@ -68,7 +68,6 @@ class RegisterController extends Controller
             'register.password'
         ]);
 
-        return redirect('/weight_logs');
+        return redirect()->route('weight_logs.index');
     }
-
 }

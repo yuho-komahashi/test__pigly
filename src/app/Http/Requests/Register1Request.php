@@ -24,10 +24,9 @@ class Register1Request extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            'email' => 'required',
-            'email' => 'email:strict,dns',
-            'password' => 'required',
+            'name' => ['required'],
+            'email' => ['required','email'],
+            'password' => ['required'],
         ];
     }
 
