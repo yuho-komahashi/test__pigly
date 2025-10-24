@@ -16,7 +16,7 @@
                 <h3 class="form__step">STEP2 体重データの入力</h3>
             </div>
         </div>
-        <form class="register-form" action="" method="post">
+        <form class="register-form" action="{{ route('register.step2.submit') }}" method="post">
             @csrf
             <div class="register-form__group">
                 <div class="register-form__title">

@@ -13,7 +13,7 @@
                 <h2 class="form__sub-title">ログイン</h2>
             </div>
         </div>
-        <form class="login-form" action="/login" method="post">
+        <form class="login-form" action="{{ route('login.submit') }}" method="post">
             @csrf
             <div class="login-form__group">
                 <div class="login-form__title">
@@ -42,7 +42,7 @@
             </div>
         </form>
         <div class="link__text">
-            <a class="link__text--register" href="/register/step1">アカウント作成はこちら</a>
+            <a class="link__text--register" href="{{ route('register.step1') }}">アカウント作成はこちら</a>
         </div>
     </div>
 </div>
